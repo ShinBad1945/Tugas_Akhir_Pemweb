@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Layar: jelajahi film, cari judul, simpan watchlist, dan tonton trailernya." />
+  <title>Layar – Katalog Film</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar (desktop) -->
+    <aside class="sidebar d-none d-lg-flex">
+      <a class="brand" href="index.html">LAYAR</a>
+      <nav class="menu-nav" aria-label="Menu utama"></nav>
+    </aside>
+
+    <!-- Sidebar (ponsel) -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="menu-offcanvas" aria-labelledby="menu-offcanvas-title">
+      <div class="offcanvas-header">
+        <span class="brand" id="menu-offcanvas-title">LAYAR</span>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup menu"></button>
+      </div>
+      <div class="offcanvas-body"><nav class="menu-nav" aria-label="Menu utama"></nav></div>
+    </div>
+
+    <div class="content">
+      <header class="topbar">
+        <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu-offcanvas" aria-label="Buka menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <a class="brand d-lg-none" href="index.html">LAYAR</a>
+
+        <nav class="topnav d-none d-md-flex" aria-label="Pintasan">
+          <button type="button" class="topnav-link" data-nav="popular">Film</button>
+          <button type="button" class="topnav-link" data-nav="animation">Animasi</button>
+          <button type="button" class="topnav-link" data-nav="genres">Genre</button>
+        </nav>
+
+        <form id="search-form" class="search-pill ms-auto" role="search" autocomplete="off">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <label for="search-input" class="visually-hidden">Cari judul film</label>
+          <input id="search-input" type="search" placeholder="Cari judul film…" />
+        </form>
+
+        <button id="watchlist-btn" class="btn btn-red" type="button">
+          <i class="bi bi-bookmark-fill"></i>
+          <span class="d-none d-sm-inline">Watchlist</span>
+          <span id="watch-count" class="count-badge">0</span>
+        </button>
+      </header>
+
+      <div class="page">
+        <main class="main-col">
+          <section id="hero" class="hero-card" aria-label="Film unggulan">
+            <div class="hero-loading"><div class="spinner-border text-danger" role="status"><span class="visually-hidden">Memuat…</span></div></div>
+          </section>
+
+          <section class="studios" aria-label="Studio film">
+            <div id="studio-row" class="studio-row"></div>
+          </section>
+
+          <section id="shelf-section" class="block d-none">
+            <h2 id="shelf-title" class="block-title">Terakhir dilihat</h2>
+            <div id="shelf" class="shelf"></div>
+          </section>
+
+          <section id="list-section" class="block">
+            <div class="d-flex align-items-baseline justify-content-between mb-3">
+              <h2 id="list-title" class="block-title mb-0">Film populer</h2>
+              <button id="clear-search" class="btn btn-link p-0 d-none" type="button">Hapus pencarian</button>
+            </div>
+            <div id="status" aria-live="polite"></div>
+            <div id="movie-grid" class="row row-cols-2 row-cols-sm-3 row-cols-xl-4 row-cols-xxl-5 g-3"></div>
+            <div class="text-center mt-4">
+              <button id="load-more" class="btn btn-outline-red px-4 d-none" type="button">Muat lebih banyak</button>
+            </div>
+          </section>
+        </main>
+
+        <aside class="side-col" aria-label="Rekomendasi">
+          <section>
+            <h2 class="side-title">Rating tertinggi</h2>
+            <div id="top-movies" class="top-list"></div>
+            <button id="see-all" class="btn btn-outline-red w-100 mt-3" type="button">Lihat semua</button>
+          </section>
+          <section id="genres-section">
+            <h2 class="side-title">Genre favorit</h2>
+            <div id="genre-pills" class="genre-pills"></div>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="site-footer">
+        <p class="mb-0">Data film dari <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Produk ini memakai TMDB API tetapi tidak didukung atau disertifikasi oleh TMDB.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal trailer -->
+  <div class="modal fade" id="trailer-modal" tabindex="-1" aria-labelledby="trailer-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="trailer-title">Trailer</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-0"><div class="ratio ratio-16x9"><div id="trailer-frame"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

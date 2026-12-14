@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detail Film – Layar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="detail-body">
+  <header class="topbar topbar-detail">
+    <a class="brand" href="index.html">LAYAR</a>
+    <a class="topnav-link ms-auto" href="index.html"><i class="bi bi-arrow-left"></i> Kembali ke jelajah</a>
+  </header>
+
+  <div id="detail" aria-live="polite">
+    <div class="container py-5 text-center">
+      <div class="spinner-border text-danger" role="status"><span class="visually-hidden">Memuat…</span></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p class="mb-0">Data film dari <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Produk ini memakai TMDB API tetapi tidak didukung atau disertifikasi oleh TMDB.</p>
+  </footer>
+
+  <!-- Modal trailer -->
+  <div class="modal fade" id="trailer-modal" tabindex="-1" aria-labelledby="trailer-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="trailer-title">Trailer</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-0"><div class="ratio ratio-16x9"><div id="trailer-frame"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/detail.js"></script>
+</body>
+</html>

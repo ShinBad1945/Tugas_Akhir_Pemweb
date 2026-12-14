@@ -1,0 +1,20 @@
+{
+  "name": "layar-katalog-film",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Layar: katalog film berbasis Bootstrap 5 dan TMDB API (tugas akhir Pemrograman Web)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@popperjs/core": "^2.11.8",
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.13.2"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}
